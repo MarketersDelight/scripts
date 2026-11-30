@@ -7,7 +7,7 @@
  * Drop-in URI: https://marketersdelight.com/dropins/scripts/
  * Drop-in Slug: scripts
  * Text Domain: md-scripts
- * Version: 2.0.1
+ * Version: 2.0.2
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Requires MD: 6.2
@@ -273,7 +273,7 @@ class md_scripts extends md_api {
 
 		if ( is_singular() )
 			$scripts .= md_post_meta( $key );
-		elseif ( is_category() || is_tax() )
+		elseif ( is_category() || is_tag() || is_tax() )
 			$scripts .= md_term_meta( $key );
 		elseif ( is_post_type_archive() || is_home() )
 			$scripts .= md_post_type_field( $key );
@@ -300,7 +300,7 @@ class md_scripts extends md_api {
 
 		if ( is_singular() )
 			$scripts .= md_post_meta( $key );
-		elseif ( is_category() || is_tax() )
+		elseif ( is_category() || is_tag() || is_tax() )
 			$scripts .= md_term_meta( $key );
 		elseif ( is_post_type_archive() || is_home() )
 			$scripts .= md_post_type_field( $key );
